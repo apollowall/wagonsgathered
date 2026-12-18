@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Sprouted Mustard Seed</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A small searchable local directory called The Sprouted Mustard Seed for St. Charles County, Missouri. Visitors browse by category, read business profiles with contact details, and check a job listings board. Looks like a simple community directory.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f6;--surface:#fff;--ink:#15252d;--muted:#566872;--line:#d5dedb;--accent:#1d6b74;--accent-ink:#fff;--tag:#e3efee;--gold:#b7821a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--surface:#18252b;--ink:#e8eff0;--muted:#9bb0b6;--line:#2b3c43;--accent:#5fc0ca;--accent-ink:#0a1a1d;--tag:#22373c;--gold:#e0b04e}}
+:root[data-theme="dark"]{--bg:#10191d;--surface:#18252b;--ink:#e8eff0;--muted:#9bb0b6;--line:#2b3c43;--accent:#5fc0ca;--accent-ink:#0a1a1d;--tag:#22373c;--gold:#e0b04e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:36px 0 24px}
+h1{font-family:Literata,Georgia,serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+header p{margin:0;max-width:58ch;color:var(--muted)}
+nav{display:flex;gap:6px;margin-top:22px}
+nav button{font:inherit;font-weight:600;padding:10px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tools{padding:22px 0 8px}
+input[type=search]{width:100%;font:inherit;padding:13px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:.9rem;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px}
+.card h3{font-family:Literata,Georgia,serif;margin:0 0 2px;font-size:1.2rem}
+.cat{display:inline-block;background:var(--tag);color:var(--accent);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;margin:6px 0 10px}
+.card p{margin:0 0 10px}
+.owner{color:var(--muted);font-size:.9rem}
+.more{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline}
+.detail{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem}
+.detail ul{margin:6px 0 12px;padding-left:20px}
+.detail a{color:var(--accent);word-break:break-word}
+.jobs{display:grid;gap:14px;padding-bottom:40px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.job h3{font-family:Literata,Georgia,serif;margin:0;font-size:1.15rem}
+.job .meta{color:var(--muted);font-size:.9rem;margin:4px 0 8px}
+.empty{padding:40px 0;color:var(--muted)}
+.join{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:20px;margin-bottom:40px}
+.join h2{font-family:Literata,Georgia,serif;font-size:1.2rem;margin:0 0 6px}
+.join p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>The Sprouted Mustard Seed</h1>
+  <p>Local businesses and job openings in St. Charles County.</p>
+  <nav role="tablist">
+    <button role="tab" id="t-dir" aria-selected="true">Businesses</button>
+    <button role="tab" id="t-jobs" aria-selected="false">Job listings</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="dir">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search by name, service, or keyword" aria-label="Search businesses">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="grid" id="grid"></div>
+    <div class="join"><h2>Want to be listed?</h2><p>Give your business details to the directory coordinator. Include your business name, category, description, services, and contact information. Job openings are welcome too.</p></div>
+  </section>
+
+  <section id="jobs" hidden>
+    <div class="tools"><input type="search" id="jq" placeholder="Search jobs by title, business, or type" aria-label="Search jobs"></div>
+    <div class="count" id="jcount" aria-live="polite"></div>
+    <div class="jobs" id="joblist"></div>
+  </section>
+</main>
+<footer><div class="wrap">Listings are provided by the businesses. Inclusion is not an endorsement.</div></footer>
+
+<script>
+/* ===== EDIT HERE: add or change businesses and jobs. SAMPLE DATA – replace with real listings. ===== */
+const BUSINESSES=[
+ {id:1,name:"Sample Heating & Air",owner:"John & Mary Smith",category:"Home Services",desc:"Family-owned heating and cooling company serving St. Charles County for 15 years.",services:["Furnace repair","AC installation","Seasonal tune-ups"],phone:"(636) 555-0101",email:"info@example.com",web:"https://example.com",address:"St. Peters, MO"},
+ {id:2,name:"Sample Family Dental",owner:"Dr. Anna Lopez",category:"Health & Wellness",desc:"Gentle dental care for the whole family. New patients welcome.",services:["Cleanings","Fillings","Whitening"],phone:"(636) 555-0102",email:"hello@example.com",web:"",address:"O’Fallon, MO"},
+ {id:3,name:"Sample Tax & Bookkeeping",owner:"David Brown",category:"Financial & Legal",desc:"Tax preparation and bookkeeping for individuals and small businesses.",services:["Tax returns","Payroll","QuickBooks setup"],phone:"(636) 555-0103",email:"david@example.com",web:"https://example.com",address:"St. Charles, MO"},
+ {id:4,name:"Sample Landscaping",owner:"Mike Turner",category:"Home Services",desc:"Lawn care, mulching, and seasonal cleanup.",services:["Weekly mowing","Mulch","Leaf removal"],phone:"(636) 555-0104",email:"",web:"",address:"Wentzville, MO"},
+ {id:5,name:"Sample Bakery & Café",owner:"Ruth Daniels",category:"Food & Catering",desc:"Fresh bread, pastries, and catering for events and church gatherings.",services:["Custom cakes","Catering","Breakfast & lunch"],phone:"(636) 555-0105",email:"ruth@example.com",web:"",address:"St. Charles, MO"}
+];
+const JOBS=[
+ {biz:1,title:"HVAC Technician",type:"Full-time",pay:"$24–$32/hr",desc:"Residential service calls. Experience preferred; will train the right person.",contact:"info@example.com"},
+ {biz:2,title:"Dental Receptionist",type:"Part-time",pay:"$18/hr",desc:"Front desk, scheduling, and patient check-in.",contact:"(636) 555-0102"},
+ {biz:5,title:"Weekend Counter Help",type:"Part-time",pay:"$15/hr",desc:"Saturday and Sunday mornings. Friendly, reliable team player.",contact:"ruth@example.com"}
+];
+/* ===== end of editable data ===== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cat="All";
+const cats=["All",...[...new Set(BUSINESSES.map(b=>b.category))].sort()];
+
+function chips(){
+  $("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function renderDir(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=BUSINESSES.filter(b=>(cat==="All"||b.category===cat)&&(!q||[b.name,b.owner,b.category,b.desc,b.address,...b.services].join(" ").toLowerCase().includes(q)));
+  $("count").textContent=list.length+(list.length===1?" business":" businesses");
+  $("grid").innerHTML=list.length?list.map(b=>{
+    const hiring=JOBS.filter(j=>j.biz===b.id).length;
+    return `<article class="card"><h3>${esc(b.name)}</h3><div class="owner">Owned by ${esc(b.owner)}</div>
+    <span class="cat">${esc(b.category)}</span><p>${esc(b.desc)}</p>
+    <button class="more" aria-expanded="false" data-id="${b.id}">View profile</button>
+    <div class="detail" hidden>
+      <strong>Services</strong><ul>${b.services.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      ${b.address?`<div>${esc(b.address)}</div>`:""}
+      ${b.phone?`<div><a href="tel:${esc(b.phone.replace(/[^\d+]/g,""))}">${esc(b.phone)}</a></div>`:""}
+      ${b.email?`<div><a href="mailto:${esc(b.email)}">${esc(b.email)}</a></div>`:""}
+      ${b.web?`<div><a href="${esc(b.web)}" target="_blank" rel="noopener">Website</a></div>`:""}
+      ${hiring?`<div style="margin-top:8px;color:var(--gold);font-weight:600">Hiring now: ${hiring} open ${hiring>1?"positions":"position"}</div>`:""}
+    </div></article>`}).join(""):`<div class="empty">No businesses match your search. Try a different word or choose All.</div>`;
+}
+function renderJobs(){
+  const q=$("jq").value.trim().toLowerCase();
+  const rows=JOBS.map(j=>({...j,b:BUSINESSES.find(x=>x.id===j.biz)||{name:"",address:""}}))
+   .filter(j=>!q||[j.title,j.type,j.desc,j.b.name].join(" ").toLowerCase().includes(q));
+  $("jcount").textContent=rows.length+(rows.length===1?" open position":" open positions");
+  $("joblist").innerHTML=rows.length?rows.map(j=>`<article class="job"><h3>${esc(j.title)}</h3>
+   <div class="meta">${esc(j.b.name)} · ${esc(j.type)}${j.pay?" · "+esc(j.pay):""}${j.b.address?" · "+esc(j.b.address):""}</div>
+   <p style="margin:0 0 8px">${esc(j.desc)}</p><div>To apply, contact: <strong>${esc(j.contact)}</strong></div></article>`).join(""):`<div class="empty">No job listings match your search.</div>`;
+}
+function tab(name){
+  const d=name!=="jobs";
+  $("dir").hidden=!d;$("jobs").hidden=d;
+  $("t-dir").setAttribute("aria-selected",d);$("t-jobs").setAttribute("aria-selected",!d);
+}
+$("t-dir").onclick=()=>{tab("dir");location.hash="directory"};
+$("t-jobs").onclick=()=>{tab("jobs");location.hash="jobs"};
+addEventListener("hashchange",()=>tab(location.hash.slice(1)));
+$("q").oninput=renderDir;$("jq").oninput=renderJobs;
+$("chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;cat=c.dataset.c;chips();renderDir()};
+$("grid").onclick=e=>{const b=e.target.closest(".more");if(!b)return;
+  const d=b.nextElementSibling,open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"Hide profile":"View profile"};
+chips();renderDir();renderJobs();tab(location.hash.slice(1));
+</script>
+</body>
+</html>
